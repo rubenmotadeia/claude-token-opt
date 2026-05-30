@@ -157,6 +157,38 @@ def optimize(
     _print_savings(stats)
 
 
+@main.command()
+@click.option("--port", default=7878, help="Port to serve on.")
+@click.option("--no-open", is_flag=True, help="Don't auto-open the browser.")
+def ui(port: int, no_open: bool):
+    """Launch the companion web UI for optimizing messages."""
+    try:
+        import uvicorn
+    except ImportError:
+        console.print(
+            "[red]Missing dependencies.[/red] Install with: "
+            "[bold]pip install claude-token-opt\\[ui][/bold]"
+        )
+        raise SystemExit(1)
+
+    url = f"http://localhost:{port}"
+    console.print(f"Starting companion UI at [bold]{url}[/bold]")
+    console.print("Press Ctrl+C to stop.\n")
+
+    if not no_open:
+        import threading
+        import time
+        import webbrowser
+
+        def _open():
+            time.sleep(1)
+            webbrowser.open(url)
+
+        threading.Thread(target=_open, daemon=True).start()
+
+    uvicorn.run("claude_token_opt.server:app", host="127.0.0.1", port=port, log_level="warning")
+
+
 def _convert_inline_json_blocks(text: str) -> str:
     """Find JSON code blocks in text and convert them to TOON."""
     import re

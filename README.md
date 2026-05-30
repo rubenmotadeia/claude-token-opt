@@ -134,6 +134,51 @@ All rules run locally with no API calls:
 
 The compressor is conservative - it will not change your meaning. Filler words are only removed when standalone (not inside other words like "probability").
 
+## Companion UI
+
+A web-based companion window where you type or paste your message, optimize it, and copy the result into Claude Code.
+
+### Install with UI support
+
+```bash
+pip install claude-token-opt[ui]
+```
+
+Or from source:
+
+```bash
+pip install -e ".[ui,dev]"
+```
+
+### Launch
+
+```bash
+claude-token-opt ui
+```
+
+Opens a local web app at `http://localhost:7878`. Use it side by side with Claude Code:
+
+1. Type or paste your message in the input panel
+2. Click **Optimize** (or press Ctrl+Enter / Cmd+Enter)
+3. See the optimized output with token savings
+4. Click **Copy** and paste into Claude Code
+
+Options:
+
+- `--port 7878` - use a different port
+- `--no-open` - don't auto-open the browser
+
+The UI runs entirely on your machine. No data leaves localhost.
+
+### API endpoints
+
+The companion server also exposes a JSON API if you want to integrate it into your own tools:
+
+- `POST /api/count` - count tokens in text
+- `POST /api/optimize` - compress text and convert JSON blocks to TOON
+- `POST /api/toon` - convert a JSON string to TOON
+- `POST /api/analyze` - get section-by-section token breakdown
+
 ## Contributing
 
 ```bash
